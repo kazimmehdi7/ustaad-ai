@@ -1,0 +1,232 @@
+# Ustaad AI
+
+**A bilingual English–Urdu study assistant for 9th class Biology, built with a fine-tuned small language model and retrieval-augmented generation (RAG).**
+
+*Ustaad* means *teacher* in Urdu. This project tests whether a small, free AI model can become a useful Biology tutor for Pakistani students when it is fine-tuned for Urdu and connected to the school textbook.
+
+![Status](https://img.shields.io/badge/status-in%20progress-orange)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Model](https://img.shields.io/badge/model-Qwen2.5--0.5B--Instruct-purple)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+---
+
+## Table of contents
+
+- [The problem](#the-problem)
+- [The solution](#the-solution)
+- [How it works](#how-it-works)
+- [Experiments](#experiments)
+- [Results so far](#results-so-far)
+- [Tech stack](#tech-stack)
+- [Data](#data)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Roadmap](#roadmap)
+- [Limitations](#limitations)
+- [Author](#author)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
+
+---
+
+## The problem
+
+Many students in Pakistan think in Urdu, but they study science from English textbooks. When they get stuck, they often turn to AI chatbots, and this creates three problems.
+
+1. **Big AI models are paid and need the internet.** Tools like ChatGPT and Gemini can answer school questions well, but they are expensive to use for millions of students, and they need a stable internet connection.
+2. **Small free models are weak in Urdu.** Open models that anyone can run for free usually handle English well but give broken or wrong answers in Urdu. Our own baseline test, shown below, confirms this.
+3. **No chatbot follows the textbook.** A general chatbot answers from its own memory, so its answer may not match what the student's textbook says, and the student cannot see where the answer came from.
+
+A student might ask the same question in three different ways, and a good assistant should understand all of them:
+
+| Language | Example question |
+|---|---|
+| English | What is photosynthesis? |
+| Urdu | ضیائی تالیف کیا ہے؟ |
+| Roman Urdu | Paudey apni khuraak kaise banate hain? |
+
+## The solution
+
+Ustaad AI combines two techniques so that a small model can give correct, textbook-based answers in both English and Urdu.
+
+- **Fine-tuning with LoRA** teaches the model *how* to answer. We train a small add-on on Urdu question-and-answer data, so the model learns to reply in clear Urdu and in a teaching style.
+- **Retrieval-augmented generation (RAG)** gives the model *what* to answer. Before the model replies, the system searches the textbook, finds the most relevant paragraphs, and adds them to the question. This works like an open-book exam, because the model reads the right page instead of relying on memory.
+
+The project then measures how much each technique helps on its own and how much they help together.
+
+**Research question:** To what extent do parameter-efficient fine-tuning, retrieval-augmented generation, and their combination improve the accuracy and bilingual quality of a small language model's answers to 9th class Biology questions?
+
+## How it works
+
+The system has three stages. Stages A and B are done once, before anyone uses the system, and Stage C runs every time a student asks a question.
+
+```mermaid
+flowchart LR
+    subgraph A["Stage A · Fine-tuning (done once)"]
+        A1[Urdu Q&A data<br/>5–10k examples] --> A2[LoRA training<br/>on a free GPU] --> A3[Qwen2.5-0.5B<br/>+ LoRA adapter]
+    end
+    subgraph B["Stage B · Indexing the textbook (done once)"]
+        B1[Biology textbook PDF] --> B2[Split into<br/>paragraph chunks] --> B3[BGE-M3<br/>embeddings] --> B4[(FAISS<br/>vector index)]
+    end
+    subgraph C["Stage C · Answering a question (every time)"]
+        C1[Student question<br/>English or Urdu] --> C2[Retrieve the<br/>top 3 chunks] --> C3[Question +<br/>textbook text] --> C4[Fine-tuned model<br/>writes the answer] --> C5[Answer +<br/>textbook page]
+    end
+    B4 -.-> C2
+    A3 -.-> C4
+```
+
+- **Stage A, fine-tuning.** We take Urdu instruction data and train a LoRA adapter on top of Qwen2.5-0.5B-Instruct. LoRA keeps the original model frozen and trains only a small number of extra weights, which makes training fast enough for a free cloud GPU.
+- **Stage B, indexing.** We split the textbook into chunks of about one paragraph each. The BGE-M3 model turns every chunk into an embedding, which is a list of numbers that represents its meaning, and FAISS stores these embeddings for fast search. Because BGE-M3 is multilingual, an Urdu question can still find an English paragraph.
+- **Stage C, answering.** The student's question is turned into an embedding, FAISS finds the three closest textbook chunks, and the fine-tuned model writes an answer using those chunks. The app shows the textbook page next to the answer, so the student can check it.
+
+## Experiments
+
+We test four versions of the system on the same set of about 200 questions, so that the only thing that changes between them is the part being tested. We also compare against a large commercial model to see how close a small free model can get.
+
+| Version | Model | Textbook search (RAG) | What it tells us |
+|---|---|---|---|
+| **E1** | Base Qwen2.5-0.5B | No | The starting point, also called the baseline |
+| **E2** | Fine-tuned (LoRA) | No | How much fine-tuning helps on its own |
+| **E3** | Base Qwen2.5-0.5B | Yes | How much the textbook helps on its own |
+| **E4** | Fine-tuned (LoRA) | Yes | The full system, which we expect to perform best |
+| Reference | ChatGPT or Gemini | No | How close a small free model gets to a large paid one |
+
+**What we measure**
+
+| Metric | What it checks |
+|---|---|
+| Answer correctness | Whether the answer is right according to the textbook, reported separately for English and Urdu |
+| Faithfulness | Whether the answer only states things that the retrieved textbook text supports |
+| Retrieval recall@3 | How often the correct textbook paragraph is among the top three search results |
+| Latency | How many seconds the system takes to produce one answer |
+| Urdu fluency | A manual rating from 1 to 5 of how natural the Urdu sounds, on a sample of answers |
+
+Correctness and faithfulness are scored by a large language model acting as a judge, and we check a sample of about 30 answers by hand to make sure the judge agrees with a human reviewer.
+
+## Results so far
+
+### E1 · Baseline (completed on 18 December 2026)
+
+We asked the untrained Qwen2.5-0.5B-Instruct model 12 sample Biology questions on a free NVIDIA T4 GPU in Google Colab. The notebook for this run is [`notebooks/01_baseline_E1.ipynb`](notebooks/01_baseline_E1.ipynb).
+
+| Language | Questions | Average time per answer | What we observed |
+|---|---|---|---|
+| English | 5 | 3.3 seconds | All five answers were sensible and on topic. |
+| Urdu | 5 | 9.7 seconds | All five answers were broken: the model produced Urdu-looking words that did not form meaningful sentences. |
+| Roman Urdu | 2 | 1.2 seconds | One question was answered in English instead of Roman Urdu, and the other question was refused. |
+
+**What this shows:** the small model is usable in English but not in Urdu, which is exactly the gap this project aims to close. Urdu answers were also about three times slower, because Urdu text is split into many more tokens than English text. These results are the "before" point that E2, E3 and E4 will be compared against.
+
+### E2, E3 and E4
+
+These experiments are in progress, and their results will be added here as each one is completed.
+
+## Tech stack
+
+| Part | Tool | Why we use it |
+|---|---|---|
+| Language model | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | It is small, free and instruction-tuned, so it can be trained and run on a free GPU. |
+| Fine-tuning | LoRA and QLoRA with Hugging Face PEFT and TRL | It trains only a small add-on, which makes training fast and cheap. |
+| Embeddings | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | It is multilingual, so it can match Urdu questions with English or Urdu text. |
+| Vector search | FAISS | It finds the most similar textbook chunks in milliseconds, even on a CPU. |
+| PDF reading | pypdf | It extracts the textbook text page by page and keeps the page numbers. |
+| Interface | Gradio | It builds a simple chat website for the live demo. |
+| Compute | Google Colab and Kaggle (free tiers) | They provide a free 16 GB GPU, so the whole project costs nothing to run. |
+
+## Data
+
+The project uses three separate sets of data, and each one has a different job.
+
+1. **Fine-tuning data.** We use public Urdu instruction datasets from Hugging Face, such as [urdu-instruct](https://huggingface.co/datasets/large-traversaal/urdu-instruct) and Urdu Alpaca ([saillab/alpaca_urdu_taco](https://huggingface.co/datasets/saillab/alpaca_urdu_taco), licensed CC BY-NC for academic and research use). We filter them down to about 5,000 to 10,000 good question-and-answer examples, because some of the data is machine-translated.
+2. **Knowledge base.** We use selected chapters of the 9th class Biology textbook published by the Punjab Curriculum and Textbook Board (PCTB). The textbook itself is not stored in this repository, because the copyright belongs to PCTB.
+3. **Test set.** We use about 200 questions (100 in English and 100 in Urdu) written from the chosen chapters. Each question records its reference answer and the textbook page where the answer can be found. The test questions are never used for training.
+
+## Project structure
+
+```
+ustaad-ai/
+├── README.md                     Project overview (this file)
+├── LICENSE                       MIT license
+├── requirements.txt              Python libraries the project needs
+├── notebooks/
+│   └── 01_baseline_E1.ipynb      Step 1: baseline test of the untrained model
+├── src/ustaad/
+│   ├── __init__.py
+│   ├── config.py                 Model name, prompt and generation settings
+│   └── generate.py               Loads the model and answers questions
+├── scripts/
+│   └── run_baseline.py           Runs the baseline on a question file from the command line
+├── data/
+│   └── questions/
+│       └── sample_questions.json 12 sample questions in English, Urdu and Roman Urdu
+├── results/                      Saved answers and scores from each experiment
+└── docs/
+    └── roadmap.md                Detailed plan for the remaining steps
+```
+
+New folders for retrieval, training and evaluation will be added as each step of the roadmap is completed.
+
+## Getting started
+
+### Option 1: run the notebook (easiest)
+
+1. Open [`notebooks/01_baseline_E1.ipynb`](notebooks/01_baseline_E1.ipynb) in Google Colab or Kaggle.
+2. Turn on a GPU: in Colab, go to **Runtime → Change runtime type → T4 GPU**, and in Kaggle, set **Accelerator → GPU T4** and **Internet → On**.
+3. Click **Run all**. The first run downloads the model, which is about 1 GB, so it takes a few minutes.
+
+### Option 2: run it locally or on a server
+
+You need Python 3.10 or newer, and a GPU is recommended, although the 0.5B model can also run slowly on a CPU.
+
+```bash
+git clone https://github.com/kazimmehdi7/ustaad-ai.git
+cd ustaad-ai
+pip install -r requirements.txt
+python scripts/run_baseline.py --questions data/questions/sample_questions.json --out results/e1_baseline.json
+```
+
+The script asks every question in the file, prints each answer, and saves all the answers with their timings to the output file.
+
+## Roadmap
+
+- [x] Project proposal presented (11 December 2026)
+- [x] **Step 1:** baseline test of the untrained model (E1)
+- [ ] **Step 2:** build the test set of about 200 reviewed questions from the selected textbook chapters
+- [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3
+- [ ] **Step 4:** fine-tune the model with LoRA, and run E2 and E4
+- [ ] **Step 5:** evaluate all versions, check the judge by hand, and publish the results table
+- [ ] **Step 6:** build the Gradio chat app and deploy a live demo on Hugging Face Spaces
+- [ ] **Step 7:** publish the LoRA adapter on Hugging Face and write the final report
+
+More detail on each step is in [`docs/roadmap.md`](docs/roadmap.md).
+
+## Limitations
+
+We want to be clear about what this project does and does not cover.
+
+- It covers only four or five chapters of one subject, so it is not a full tutor yet.
+- A 0.5B-parameter model will still make mistakes, especially with long or tricky questions.
+- RAG reduces wrong answers but does not remove them completely, which is why we measure faithfulness.
+- Roman Urdu is spelled in many different ways, so we test it as an extra rather than as a main goal.
+- Part of the test set is drafted with the help of a large language model, although every question is checked and corrected by hand.
+
+## Author
+
+**Kazim Mehdi** (Syed Muhammad Kazim Mehdi)
+
+This project is designed, built and maintained by Kazim Mehdi as a Deep Learning course project at COMSATS University Islamabad, and as a portfolio project in applied AI and large language models.
+
+- GitHub: [@kazimmehdi7](https://github.com/kazimmehdi7)
+
+## Acknowledgements
+
+- **Dr Muhammad Dilshad Sabir**, Deep Learning course instructor at COMSATS University Islamabad, for guidance on the project.
+- The **Qwen team** for releasing the Qwen2.5 models openly.
+- The **Beijing Academy of Artificial Intelligence (BAAI)** for the BGE-M3 embedding model.
+- The creators of the Urdu instruction datasets used for fine-tuning.
+- The **Punjab Curriculum and Textbook Board** for the Biology textbook used as the knowledge base.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), copyright © 2026 Kazim Mehdi. Datasets, models and textbooks used by this project keep their own licenses, and the textbook content remains the property of the Punjab Curriculum and Textbook Board.

@@ -1,0 +1,19 @@
+# Core: model loading and generation
+torch
+transformers>=4.45
+accelerate
+
+# Fine-tuning (Step 4)
+peft
+trl
+bitsandbytes
+datasets
+
+# Retrieval (Step 3)
+sentence-transformers
+faiss-cpu
+pypdf
+
+# Analysis and demo
+pandas
+gradio

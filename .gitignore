@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large files that should not go into Git
+*.pdf
+*.safetensors
+*.bin
+*.pt
+*.faiss
+models/
+adapters/
+checkpoints/
+data/textbook/
+data/raw/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

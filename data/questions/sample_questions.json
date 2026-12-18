@@ -1,0 +1,14 @@
+[
+  {"id": "en1", "lang": "en", "question": "What is photosynthesis?"},
+  {"id": "en2", "lang": "en", "question": "What is the function of mitochondria?"},
+  {"id": "en3", "lang": "en", "question": "What is the difference between a plant cell and an animal cell?"},
+  {"id": "en4", "lang": "en", "question": "What is the role of chlorophyll in photosynthesis?"},
+  {"id": "en5", "lang": "en", "question": "What are enzymes?"},
+  {"id": "ur1", "lang": "ur", "question": "ضیائی تالیف کیا ہے؟"},
+  {"id": "ur2", "lang": "ur", "question": "مائٹوکونڈریا کا کیا کام ہے؟"},
+  {"id": "ur3", "lang": "ur", "question": "پودوں اور جانوروں کے خلیے میں کیا فرق ہے؟"},
+  {"id": "ur4", "lang": "ur", "question": "انزائمز کیا ہوتے ہیں؟"},
+  {"id": "ur5", "lang": "ur", "question": "خون کے سرخ خلیوں کا کیا کام ہے؟"},
+  {"id": "ru1", "lang": "roman_ur", "question": "Photosynthesis kya hota hai?"},
+  {"id": "ru2", "lang": "roman_ur", "question": "Dil ka kya kaam hai?"}
+]
