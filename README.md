@@ -62,18 +62,20 @@ The project then measures how much each technique helps on its own and how much 
 The system has three stages. Stages A and B are done once, before anyone uses the system, and Stage C runs every time a student asks a question.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph A["Stage A · Fine-tuning (done once)"]
+        direction LR
         A1[Urdu Q&A data<br/>5–10k examples] --> A2[LoRA training<br/>on a free GPU] --> A3[Qwen2.5-0.5B<br/>+ LoRA adapter]
     end
     subgraph B["Stage B · Indexing the textbook (done once)"]
+        direction LR
         B1[Biology textbook PDF] --> B2[Split into<br/>paragraph chunks] --> B3[BGE-M3<br/>embeddings] --> B4[(FAISS<br/>vector index)]
     end
     subgraph C["Stage C · Answering a question (every time)"]
+        direction LR
         C1[Student question<br/>English or Urdu] --> C2[Retrieve the<br/>top 3 chunks] --> C3[Question +<br/>textbook text] --> C4[Fine-tuned model<br/>writes the answer] --> C5[Answer +<br/>textbook page]
     end
-    B4 -.-> C2
-    A3 -.-> C4
+    A --> B --> C
 ```
 
 - **Stage A, fine-tuning.** We take Urdu instruction data and train a LoRA adapter on top of Qwen2.5-0.5B-Instruct. LoRA keeps the original model frozen and trains only a small number of extra weights, which makes training fast enough for a free cloud GPU.
