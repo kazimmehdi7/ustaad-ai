@@ -138,7 +138,8 @@ These experiments are in progress, and their results will be added here as each 
 | Fine-tuning | LoRA and QLoRA with Hugging Face PEFT and TRL | It trains only a small add-on, which makes training fast and cheap. |
 | Embeddings | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | It is multilingual, so it can match Urdu questions with English or Urdu text. |
 | Vector search | FAISS | It finds the most similar textbook chunks in milliseconds, even on a CPU. |
-| PDF reading | pypdf | It extracts the textbook text page by page and keeps the page numbers. |
+| OCR (text recognition) | Tesseract, pypdfium2 and pytesseract | The textbook is a scanned PDF with no text layer, so we read every page with OCR after removing the light-grey watermark from the image. |
+| PDF reading | pypdf | It extracts text from PDFs that already have a text layer. |
 | Interface | Gradio | It builds a simple chat website for the live demo. |
 | Compute | Google Colab and Kaggle (free tiers) | They provide a free 16 GB GPU, so the whole project costs nothing to run. |
 
@@ -147,8 +148,29 @@ These experiments are in progress, and their results will be added here as each 
 The project uses three separate sets of data, and each one has a different job.
 
 1. **Fine-tuning data.** We use public Urdu instruction datasets from Hugging Face, such as [urdu-instruct](https://huggingface.co/datasets/large-traversaal/urdu-instruct) and Urdu Alpaca ([saillab/alpaca_urdu_taco](https://huggingface.co/datasets/saillab/alpaca_urdu_taco), licensed CC BY-NC for academic and research use). We filter them down to about 5,000 to 10,000 good question-and-answer examples, because some of the data is machine-translated.
-2. **Knowledge base.** We use selected chapters of the 9th class Biology textbook published by the Punjab Curriculum and Textbook Board (PCTB). The textbook itself is not stored in this repository, because the copyright belongs to PCTB.
+2. **Knowledge base.** We use selected chapters of the 9th class Biology textbook (2026 edition, Single National Curriculum) published by the Punjab Curriculum and Textbook Board (PCTB). The copy we use is a scanned PDF, so its text is read with our OCR tool, described below. Neither the textbook nor its extracted text is stored in this repository, because the copyright belongs to PCTB.
 3. **Test set.** We use about 200 questions (100 in English and 100 in Urdu) written from the chosen chapters. Each question records its reference answer and the textbook page where the answer can be found. The test questions are never used for training.
+
+### Reading a scanned textbook with OCR
+
+Many Pakistani textbooks are shared online as scanned PDFs, which are photos of the printed pages with no text that a computer can search. Our OCR tool, [`src/ustaad/ocr.py`](src/ustaad/ocr.py), turns such a PDF into searchable text in four steps:
+
+1. **Render** each page as a 300 DPI greyscale image.
+2. **Clean the image** by smoothing it and turning every light-grey pixel white. The book is printed in dark ink while the website watermark on the scan is light grey, so this removes most of the watermark before the text is read.
+3. **Recognise** the text with Tesseract.
+4. **Clean the text** by dropping leftover watermark lines and stray symbols, and by detecting the page number printed at the bottom of the page.
+
+The result is one record per page, saved as a JSON Lines file, which the RAG step later splits into chunks:
+
+```json
+{"pdf_page": 9, "printed_page": 10, "text": "1.3 Careers in Biology ...", "words": 233}
+```
+
+On the 174-page Biology textbook, the tool read every page in under two minutes on a two-core machine, and it flagged the only two pages with very little text (the cover and a full-page picture) so they could be checked by hand. If a run is stopped part of the way through, starting it again continues from the last saved page.
+
+```bash
+python scripts/ocr_textbook.py --pdf data/textbook/biology9.pdf --out data/textbook/biology9_pages.jsonl
+```
 
 ## Project structure
 
@@ -162,9 +184,11 @@ ustaad-ai/
 ├── src/ustaad/
 │   ├── __init__.py
 │   ├── config.py                 Model name, prompt and generation settings
-│   └── generate.py               Loads the model and answers questions
+│   ├── generate.py               Loads the model and answers questions
+│   └── ocr.py                    Reads scanned PDF textbooks with OCR
 ├── scripts/
-│   └── run_baseline.py           Runs the baseline on a question file from the command line
+│   ├── run_baseline.py           Runs the baseline on a question file from the command line
+│   └── ocr_textbook.py           Turns a scanned textbook PDF into text, one record per page
 ├── data/
 │   └── questions/
 │       └── sample_questions.json 12 sample questions in English, Urdu and Roman Urdu
@@ -200,7 +224,8 @@ The script asks every question in the file, prints each answer, and saves all th
 
 - [x] Project proposal presented (11 December 2026)
 - [x] **Step 1:** baseline test of the untrained model (E1), with all answers saved in `results/`
-- [ ] **Step 2:** build the test set of about 200 reviewed questions from the selected textbook chapters
+- [x] **Step 2a:** read the scanned textbook with OCR (all 174 pages)
+- [ ] **Step 2b:** build the test set of about 200 reviewed questions from the selected textbook chapters
 - [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3
 - [ ] **Step 4:** fine-tune the model with LoRA, and run E2 and E4
 - [ ] **Step 5:** evaluate all versions, check the judge by hand, and publish the results table

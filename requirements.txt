@@ -9,6 +9,12 @@ trl
 bitsandbytes
 datasets
 
+# OCR for scanned textbooks (also needs the Tesseract program installed)
+pypdfium2
+pytesseract
+numpy
+pillow
+
 # Retrieval (Step 3)
 sentence-transformers
 faiss-cpu
