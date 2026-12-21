@@ -172,7 +172,7 @@
   "chapter_title": "The Cell",
   "page": 44,
   "type": "reason",
-  "question": "خلیے کی جھلی کو سلیکٹیولی پرمیئبل کیوں کہا جاتا ہے؟",
+  "question": "خلیے کی جھلی کو نیم نفوذ پذیر (سلیکٹیولی پرمیئبل) کیوں کہا جاتا ہے؟",
   "reference_answer": "Because it allows only some molecules to pass through it while blocking many others, so it controls what enters and leaves the cell."
  },
  {
@@ -1614,7 +1614,7 @@
   "page": 125,
   "type": "comparison",
   "question": "What is the difference between aerobic and anaerobic respiration?",
-  "reference_answer": "Aerobic respiration uses oxygen, completely oxidises glucose into carbon dioxide and water, and releases the most energy. Anaerobic respiration happens without oxygen, oxidises glucose only partly into lactic acid or ethanol and carbon dioxide, and releases less energy."
+  "reference_answer": "Aerobic respiration uses oxygen, takes place in the cytoplasm and mitochondria, completely oxidises glucose into carbon dioxide and water, and gives 36 ATP. Anaerobic respiration happens without oxygen, only in the cytoplasm, oxidises glucose partly into lactic acid or ethanol and carbon dioxide, and gives only 2 ATP."
  },
  {
   "id": "ch8_q14_ur",
@@ -1625,7 +1625,7 @@
   "page": 125,
   "type": "comparison",
   "question": "ایروبک اور اینایروبک تنفس میں کیا فرق ہے؟",
-  "reference_answer": "Aerobic respiration uses oxygen, completely oxidises glucose into carbon dioxide and water, and releases the most energy. Anaerobic respiration happens without oxygen, oxidises glucose only partly into lactic acid or ethanol and carbon dioxide, and releases less energy."
+  "reference_answer": "Aerobic respiration uses oxygen, takes place in the cytoplasm and mitochondria, completely oxidises glucose into carbon dioxide and water, and gives 36 ATP. Anaerobic respiration happens without oxygen, only in the cytoplasm, oxidises glucose partly into lactic acid or ethanol and carbon dioxide, and gives only 2 ATP."
  },
  {
   "id": "ch8_q15_en",
@@ -1721,7 +1721,7 @@
   "lang": "en",
   "chapter": 8,
   "chapter_title": "Bioenergetics",
-  "page": 129,
+  "page": 128,
   "type": "fact",
   "question": "How many ATP molecules are produced from the aerobic oxidation of one glucose molecule?",
   "reference_answer": "36 ATP molecules."
@@ -1732,7 +1732,7 @@
   "lang": "ur",
   "chapter": 8,
   "chapter_title": "Bioenergetics",
-  "page": 129,
+  "page": 128,
   "type": "fact",
   "question": "ایک گلوکوز مالیکیول کی ایروبک آکسیڈیشن سے کتنے اے ٹی پی مالیکیول بنتے ہیں؟",
   "reference_answer": "36 ATP molecules."
@@ -1746,7 +1746,7 @@
   "page": 128,
   "type": "fact",
   "question": "How does the body use the energy from respiration?",
-  "reference_answer": "Respiratory energy (ATP) is used for the active transport of substances, the replication of DNA and mitosis, and the breakdown and removal of toxins from the body."
+  "reference_answer": "Respiratory energy (ATP) is used for muscle contraction and movement, active transport of substances, synthesis of biomolecules, replication of DNA and mitosis, transmission of nerve impulses, maintaining body temperature, and breaking down and removing toxins from the body."
  },
  {
   "id": "ch8_q20_ur",
@@ -1757,7 +1757,7 @@
   "page": 128,
   "type": "fact",
   "question": "تنفس سے حاصل ہونے والی توانائی جسم میں کیسے استعمال ہوتی ہے؟",
-  "reference_answer": "Respiratory energy (ATP) is used for the active transport of substances, the replication of DNA and mitosis, and the breakdown and removal of toxins from the body."
+  "reference_answer": "Respiratory energy (ATP) is used for muscle contraction and movement, active transport of substances, synthesis of biomolecules, replication of DNA and mitosis, transmission of nerve impulses, maintaining body temperature, and breaking down and removing toxins from the body."
  },
  {
   "id": "ch9_q01_en",
@@ -1932,7 +1932,7 @@
   "chapter_title": "Plant Physiology",
   "page": 136,
   "type": "definition",
-  "question": "اوسموسس کیا ہے؟",
+  "question": "اوسموسس (عمل نفوذ) کیا ہے؟",
   "reference_answer": "Osmosis is the movement of water molecules through a semi-permeable membrane from a region of lower solute concentration to a region of higher solute concentration. It does not need energy."
  },
  {
