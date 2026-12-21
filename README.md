@@ -180,11 +180,13 @@ ustaad-ai/
 ├── LICENSE                       MIT license
 ├── requirements.txt              Python libraries the project needs
 ├── notebooks/
-│   └── 01_baseline_E1.ipynb      Step 1: baseline test of the untrained model
+│   ├── 01_baseline_E1.ipynb      Step 1: baseline test of the untrained model
+│   └── 02_rag_E3.ipynb           Step 3: builds the textbook search, measures recall@k, and runs E1 and E3 on the test set
 ├── src/ustaad/
 │   ├── __init__.py
 │   ├── config.py                 Model name, prompt and generation settings
 │   ├── generate.py               Loads the model and answers questions
+│   ├── rag.py                    Splits the textbook into chunks, builds the BGE-M3 + FAISS index, and measures recall@k
 │   └── ocr.py                    Reads scanned PDF textbooks with OCR
 ├── scripts/
 │   ├── run_baseline.py           Runs the baseline on a question file from the command line
@@ -227,7 +229,7 @@ The script asks every question in the file, prints each answer, and saves all th
 - [x] **Step 1:** baseline test of the untrained model (E1), with all answers saved in `results/`
 - [x] **Step 2a:** read the scanned textbook with OCR (all 174 pages)
 - [x] **Step 2b:** write the test set of 200 questions from five textbook chapters, and check every answer against the book
-- [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3
+- [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3 (the code and notebook are ready, and the results will be added after the run)
 - [ ] **Step 4:** fine-tune the model with LoRA, and run E2 and E4
 - [ ] **Step 5:** evaluate all versions, check the judge by hand, and publish the results table
 - [ ] **Step 6:** build the Gradio chat app and deploy a live demo on Hugging Face Spaces
