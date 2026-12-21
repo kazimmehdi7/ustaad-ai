@@ -35,7 +35,7 @@
 Many students in Pakistan think in Urdu, but they study science from English textbooks. When they get stuck, they often turn to AI chatbots, and this creates three problems.
 
 1. **Big AI models are paid and need the internet.** Tools like ChatGPT and Gemini can answer school questions well, but they are expensive to use for millions of students, and they need a stable internet connection.
-2. **Small free models are weak in Urdu.** Open models that anyone can run for free usually handle English well but give broken or wrong answers in Urdu. Our own baseline test, shown below, confirms this.
+2. **Small free models are weak in Urdu.** Open models that anyone can run for free usually write fluent English but give broken answers in Urdu. Our own baseline test, shown below, confirms this, and it also shows that their English answers can contain confident factual mistakes.
 3. **No chatbot follows the textbook.** A general chatbot answers from its own memory, so its answer may not match what the student's textbook says, and the student cannot see where the answer came from.
 
 A student might ask the same question in three different ways, and a good assistant should understand all of them:
@@ -110,15 +110,21 @@ Correctness and faithfulness are scored by a large language model acting as a ju
 
 ### E1 · Baseline (completed on 18 December 2026)
 
-We asked the untrained Qwen2.5-0.5B-Instruct model 12 sample Biology questions on a free NVIDIA T4 GPU in Google Colab. The notebook for this run is [`notebooks/01_baseline_E1.ipynb`](notebooks/01_baseline_E1.ipynb).
+We asked the untrained Qwen2.5-0.5B-Instruct model 12 sample Biology questions on a free NVIDIA T4 GPU in Google Colab. The notebook for this run is [`notebooks/01_baseline_E1.ipynb`](notebooks/01_baseline_E1.ipynb), and every answer is saved in [`results/e1_baseline.json`](results/e1_baseline.json) (also available as a [CSV file](results/e1_baseline.csv)).
 
 | Language | Questions | Average time per answer | What we observed |
 |---|---|---|---|
-| English | 5 | 3.3 seconds | All five answers were sensible and on topic. |
-| Urdu | 5 | 9.7 seconds | All five answers were broken: the model produced Urdu-looking words that did not form meaningful sentences. |
-| Roman Urdu | 2 | 1.2 seconds | One question was answered in English instead of Roman Urdu, and the other question was refused. |
+| English | 5 | 3.3 seconds | All five answers were fluent and on topic, but three of them contained factual errors. |
+| Urdu | 5 | 11.0 seconds | All five answers were meaningless. Four of them got stuck repeating the same phrase until they hit the length limit, and one even switched into Persian. |
+| Roman Urdu | 2 | 1.2 seconds | One question was answered in English instead of Roman Urdu, and the other ("Dil ka kya kaam hai?", which means "What does the heart do?") was refused with "I'm sorry, but I can't assist with that." |
 
-**What this shows:** the small model is usable in English but not in Urdu, which is exactly the gap this project aims to close. Urdu answers were also about three times slower, because Urdu text is split into many more tokens than English text. These results are the "before" point that E2, E3 and E4 will be compared against.
+**Examples of the English errors.** These show why the model needs the textbook, and not only better language skills:
+
+- When asked about photosynthesis, the model said that it *"releases carbon dioxide from the atmosphere, contributing to the cycle of air pollution"*, which is wrong, because photosynthesis takes in carbon dioxide and releases oxygen.
+- When asked how plant and animal cells differ, the model said that *"an animal cell has two nuclei"*, which is wrong, because animal cells normally have one nucleus.
+- When asked about mitochondria, the model said that they use oxygen *"to split water molecules"*, which is wrong, because splitting water happens in photosynthesis, while mitochondria use oxygen to make water.
+
+**What this shows:** the small model is weak in two different ways. In Urdu it cannot form meaningful sentences at all, which is the problem that fine-tuning (E2) is meant to fix. In English it sounds confident but sometimes states wrong facts, which is the problem that retrieval from the textbook (E3) is meant to fix. Urdu answers were also more than three times slower than English answers, because Urdu text is split into many more tokens and because the broken answers kept repeating until they reached the length limit. These results are the "before" point that E2, E3 and E4 will be compared against.
 
 ### E2, E3 and E4
 
@@ -193,7 +199,7 @@ The script asks every question in the file, prints each answer, and saves all th
 ## Roadmap
 
 - [x] Project proposal presented (11 December 2026)
-- [x] **Step 1:** baseline test of the untrained model (E1)
+- [x] **Step 1:** baseline test of the untrained model (E1), with all answers saved in `results/`
 - [ ] **Step 2:** build the test set of about 200 reviewed questions from the selected textbook chapters
 - [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3
 - [ ] **Step 4:** fine-tune the model with LoRA, and run E2 and E4

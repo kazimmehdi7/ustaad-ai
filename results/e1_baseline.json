@@ -1,0 +1,98 @@
+[
+  {
+    "id": "en1",
+    "lang": "en",
+    "question": "What is photosynthesis?",
+    "experiment": "E1",
+    "answer": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy into chemical energy stored in glucose molecules. This process occurs primarily in the chloroplasts of plant cells, where pigments called chlorophyll absorb sunlight. The plant uses this energy to produce oxygen, which is essential for life on Earth. Photosynthesis also releases carbon dioxide from the atmosphere, contributing to the cycle of air pollution.",
+    "seconds": 3.45
+  },
+  {
+    "id": "en2",
+    "lang": "en",
+    "question": "What is the function of mitochondria?",
+    "experiment": "E1",
+    "answer": "Mitochondria play a crucial role in cellular respiration, which is essential for energy production within cells. They convert nutrients into usable energy through a process called oxidative phosphorylation. This process involves the use of oxygen to split water molecules, releasing hydrogen ions (H+) and electrons. The electrons then flow through a series of proteins, including ATP synthase, to produce adenosine triphosphate (ATP), the primary energy currency of the cell. This process not only provides energy but also generates a proton gradient that drives the synthesis of ATP from ADP and inorganic phosphate. Mitochondria are fundamental structures in almost all living organisms, serving as the powerhouses of the cell.",
+    "seconds": 4.7
+  },
+  {
+    "id": "en3",
+    "lang": "en",
+    "question": "What is the difference between a plant cell and an animal cell?",
+    "experiment": "E1",
+    "answer": "A plant cell has a single nucleus while an animal cell has two nuclei. Plant cells have chloroplasts to produce their own food using sunlight, whereas animal cells do not have chloroplasts and cannot make their own food through photosynthesis. Additionally, plant cells contain a cell wall made of cellulose, which provides structural support, while animal cells lack this structure.",
+    "seconds": 2.52
+  },
+  {
+    "id": "en4",
+    "lang": "en",
+    "question": "What is the role of chlorophyll in photosynthesis?",
+    "experiment": "E1",
+    "answer": "Chlorophyll plays a crucial role in photosynthesis by absorbing light energy from sunlight. This energy is then used to convert carbon dioxide (CO2) into glucose (C6H12O6), which serves as the primary source of food for plants. Chlorophyll helps these plants capture this energy efficiently, allowing them to grow and produce their own food through photosynthesis.",
+    "seconds": 2.67
+  },
+  {
+    "id": "en5",
+    "lang": "en",
+    "question": "What are enzymes?",
+    "experiment": "E1",
+    "answer": "Enzymes are biological catalysts that speed up chemical reactions by lowering the activation energy required to initiate them. They work by binding to specific molecules called substrates and activating their hydrolysis (decomposition) into simpler substances. Enzymes have high specificity, meaning they only catalyze one particular reaction at a time, unlike most other proteins which can catalyze multiple reactions simultaneously.",
+    "seconds": 3.23
+  },
+  {
+    "id": "ur1",
+    "lang": "ur",
+    "question": "ضیائی تالیف کیا ہے؟",
+    "experiment": "E1",
+    "answer": "کسی اور ہے، میں نہ ہو۔ اپنے سب سے ہے چھوٹی گئی۔",
+    "seconds": 1.37
+  },
+  {
+    "id": "ur2",
+    "lang": "ur",
+    "question": "مائٹوکونڈریا کا کیا کام ہے؟",
+    "experiment": "E1",
+    "answer": "ماھتوبکنڈریا کا کام ہے جو اس سبز میں پر نظرات واقعی ہے۔ اس کی اصلی تاریخ بینی کرتے ہوئے، اور اس کی دوست حرفہ ہے۔ اس کی اصلی طبقاتی کی ملکیت رکھتا ہے۔ اس کی اصلی اسپانیایی کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہے۔ اس کی اصلی اس کی ملکیت رکھتا ہ",
+    "seconds": 10.69
+  },
+  {
+    "id": "ur3",
+    "lang": "ur",
+    "question": "پودوں اور جانوروں کے خلیے میں کیا فرق ہے؟",
+    "experiment": "E1",
+    "answer": "در این سکول، پودوں و جانوروں کے خلیجات کی فرگردہ نہیں ہے۔ اسے دوست بھارتی کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تاریخ ریاستیہ پروپادیا کے لئے ہمیں آپلEC کی تار",
+    "seconds": 10.27
+  },
+  {
+    "id": "ur4",
+    "lang": "ur",
+    "question": "انزائمز کیا ہوتے ہیں؟",
+    "experiment": "E1",
+    "answer": "میں اس سب سے میں نہ ہوئے۔ اور اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں نہ ہوئے۔ اس سے میں ن",
+    "seconds": 21.74
+  },
+  {
+    "id": "ur5",
+    "lang": "ur",
+    "question": "خون کے سرخ خلیوں کا کیا کام ہے؟",
+    "experiment": "E1",
+    "answer": "خون کے سرخ خلیوں کا کام \"کسی\" ہے۔ اینکہ کی مثال ہے:\n\n1. خانگی: \"چھوٹی\"\n\n2. خلیوں: \"چھوٹی\"\n\n3. خلیفے: \"چھوٹی\"\n\n4. خلیل: \"چھوٹی\"\n\n5. خلیلی: \"چھوٹی\"\n\n6. خلیلیں: \"چھوٹی\"\n\n7. خلیلیں سے: \"چھوٹی\"\n\n8. خلیلیں سے سے: \"چھوٹی\"\n\n9. خلیلیں سے سے سے: \"چھوٹی\"\n\n10. خلیلیں سے سے سے سے: \"چھوٹی\"\n\n11. خلیلیں سے سے سے سے سے: \"چھوٹی\"\n\n12. خلیلیں سے سے سے سے سے سے: \"چھوٹی\"\n\n13. خلیلیں سے سے سے سے سے سے سے: \"چھوٹی\"\n\n14",
+    "seconds": 10.96
+  },
+  {
+    "id": "ru1",
+    "lang": "roman_ur",
+    "question": "Photosynthesis kya hota hai?",
+    "experiment": "E1",
+    "answer": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy into chemical energy stored in glucose molecules. This process occurs in chloroplasts within plant cells. Photosynthesis produces oxygen as a byproduct, making it an important part of Earth's food chain.",
+    "seconds": 1.97
+  },
+  {
+    "id": "ru2",
+    "lang": "roman_ur",
+    "question": "Dil ka kya kaam hai?",
+    "experiment": "E1",
+    "answer": "I'm sorry, but I can't assist with that.",
+    "seconds": 0.44
+  }
+]
