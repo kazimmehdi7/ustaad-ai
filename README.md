@@ -149,7 +149,7 @@ The project uses three separate sets of data, and each one has a different job.
 
 1. **Fine-tuning data.** We use public Urdu instruction datasets from Hugging Face, such as [urdu-instruct](https://huggingface.co/datasets/large-traversaal/urdu-instruct) and Urdu Alpaca ([saillab/alpaca_urdu_taco](https://huggingface.co/datasets/saillab/alpaca_urdu_taco), licensed CC BY-NC for academic and research use). We filter them down to about 5,000 to 10,000 good question-and-answer examples, because some of the data is machine-translated.
 2. **Knowledge base.** We use selected chapters of the 9th class Biology textbook (2026 edition, Single National Curriculum) published by the Punjab Curriculum and Textbook Board (PCTB). The copy we use is a scanned PDF, so its text is read with our OCR tool, described below. Neither the textbook nor its extracted text is stored in this repository, because the copyright belongs to PCTB.
-3. **Test set.** We use about 200 questions (100 in English and 100 in Urdu) written from the chosen chapters. Each question records its reference answer and the textbook page where the answer can be found. The test questions are never used for training.
+3. **Test set.** The test set, [`data/questions/test_set_v1.json`](data/questions/test_set_v1.json), has 200 questions from five chapters of the textbook: The Cell (3), Biomolecules (6), Enzymes (7), Bioenergetics (8) and Plant Physiology (9). There are 100 questions in English, and each one has an Urdu version with the same meaning, so that English and Urdu are tested on exactly the same content and any difference in scores comes from the language alone. Every question records a reference answer, the page of the book where the answer can be found, and its type (definition, function, process, comparison, reason or fact). The test questions are never used for training. Version 1 is a draft that is being checked by hand against the book.
 
 ### Reading a scanned textbook with OCR
 
@@ -191,7 +191,8 @@ ustaad-ai/
 │   └── ocr_textbook.py           Turns a scanned textbook PDF into text, one record per page
 ├── data/
 │   └── questions/
-│       └── sample_questions.json 12 sample questions in English, Urdu and Roman Urdu
+│       ├── sample_questions.json 12 sample questions in English, Urdu and Roman Urdu
+│       └── test_set_v1.json      200 test questions (100 English, 100 Urdu) with reference answers and book pages
 ├── results/                      Saved answers and scores from each experiment
 └── docs/
     └── roadmap.md                Detailed plan for the remaining steps
@@ -225,7 +226,8 @@ The script asks every question in the file, prints each answer, and saves all th
 - [x] Project proposal presented (11 December 2026)
 - [x] **Step 1:** baseline test of the untrained model (E1), with all answers saved in `results/`
 - [x] **Step 2a:** read the scanned textbook with OCR (all 174 pages)
-- [ ] **Step 2b:** build the test set of about 200 reviewed questions from the selected textbook chapters
+- [x] **Step 2b:** draft the test set of 200 questions from five textbook chapters
+- [ ] **Step 2c:** review every question by hand against the book and publish the final version
 - [ ] **Step 3:** build the RAG pipeline with BGE-M3 and FAISS, and run E3
 - [ ] **Step 4:** fine-tune the model with LoRA, and run E2 and E4
 - [ ] **Step 5:** evaluate all versions, check the judge by hand, and publish the results table
